@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scarlet Lady | Miami to Puerto Plata to Bimini | Dec 30-Jan 4</title>
+  <meta name="description" content="Unofficial voyage weather snapshot for Scarlet Lady, December 30, 2026 to January 4, 2027.">
+  <style>
+    :root { --ink:#13233a; --muted:#64748b; --navy:#10243d; --red:#d65a56; --gold:#f4c96b; --sea:#dceef1; --paper:#f7f8f5; --card:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:linear-gradient(180deg,#edf7f8 0,#f8f5ee 58%,#edf3f1 100%); }
+    .hero { position:relative; overflow:hidden; min-height:330px; color:white; background:linear-gradient(135deg,rgba(12,38,66,.96),rgba(25,93,107,.82)),radial-gradient(circle at 80% 20%,#64bac1,transparent 32%),linear-gradient(160deg,#1a5064,#8fbfbd); }
+    .hero:after { content:""; position:absolute; width:620px; height:620px; border:1px solid rgba(255,255,255,.12); border-radius:50%; right:-270px; bottom:-420px; box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.025); }
+    .wrap { width:min(1120px,calc(100% - 40px)); margin:auto; }
+    .nav { height:86px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.16); }
+    .brand { font-family:Georgia,"Times New Roman",serif; font-size:23px; letter-spacing:.04em; }
+    .badge { border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:8px 12px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+    .hero-copy { position:relative; z-index:1; padding:48px 0 58px; }
+    .eyebrow { color:#d9ecee; text-transform:uppercase; letter-spacing:.15em; font-size:12px; font-weight:800; }
+    h1 { max-width:760px; margin:12px 0 12px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(42px,7vw,72px); line-height:.98; font-weight:500; letter-spacing:-.035em; }
+    .route { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:16px; }
+    .route span { opacity:.9; } .route b { color:#dcecee; }
+    main { margin-top:-28px; position:relative; z-index:2; }
+    .grid { display:grid; grid-template-columns:1.6fr 1fr; gap:20px; }
+    .card { background:rgba(255,255,255,.96); border:1px solid rgba(19,35,58,.08); border-radius:18px; box-shadow:0 14px 40px rgba(18,48,70,.08); }
+    .outlook { padding:28px 30px 24px; }
+    .card-title { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:18px; }
+    .card-title h2 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:27px; }
+    .updated { color:var(--muted); font-size:12px; text-align:right; }
+    .highlight { border-left:4px solid var(--red); background:#fdf2f0; padding:16px 18px; margin:0 0 16px; border-radius:0 10px 10px 0; line-height:1.55; }
+    .highlight strong { color:#b44c48; }
+    .forecast-list { display:grid; gap:10px; }
+    .forecast { display:grid; grid-template-columns:86px 110px 1fr; align-items:center; gap:12px; padding:12px 14px; border-top:1px solid #edf0ef; }
+    .forecast:first-child { border-top:0; }
+    .date { font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
+    .sea { display:flex; align-items:center; gap:9px; font-size:13px; font-weight:800; }
+    .dot { width:10px; height:10px; border-radius:50%; background:#66a8aa; box-shadow:0 0 0 4px #e1f0ef; }
+    .dot.med { background:#f1b84b; box-shadow:0 0 0 4px #fff2ce; } .dot.rough { background:#c95b57; box-shadow:0 0 0 4px #f7dfdd; }
+    .forecast p { margin:0; color:#536174; line-height:1.45; font-size:14px; }
+    .ports { padding:24px; }
+    .port { padding:15px 0; border-top:1px solid #edf0ef; }
+    .port:first-of-type { border-top:0; }
+    .port h3 { margin:0 0 6px; font-size:15px; }
+    .port p { margin:0; color:#59677a; line-height:1.5; font-size:14px; }
+    .legend { display:flex; gap:16px; flex-wrap:wrap; margin:18px 0 0; color:#66758a; font-size:12px; }
+    .legend span { display:flex; align-items:center; gap:7px; }
+    .section { margin-top:24px; }
+    .route-card { padding:26px 30px; }
+    .route-card h2 { margin:0 0 18px; font-family:Georgia,"Times New Roman",serif; font-size:27px; }
+    .route-line { display:grid; grid-template-columns:repeat(4,1fr); position:relative; }
+    .route-line:before { content:""; position:absolute; top:17px; left:12.5%; right:12.5%; height:2px; background:#b9d1d3; }
+    .stop { position:relative; z-index:1; text-align:center; }
+    .marker { width:34px; height:34px; margin:0 auto 9px; border-radius:50%; display:grid; place-items:center; background:white; border:2px solid #87b4b7; color:#3c6970; font-size:12px; font-weight:800; }
+    .stop strong { display:block; font-size:14px; } .stop small { color:var(--muted); }
+    .notes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:24px 0 40px; }
+    .note { padding:18px 20px; }
+    .note h3 { margin:0 0 8px; font-size:14px; } .note p { margin:0; color:#66758a; font-size:13px; line-height:1.55; }
+    footer { border-top:1px solid #dce5e2; color:#728094; font-size:12px; padding:22px 0 36px; }
+    footer p { max-width:900px; margin:7px 0; line-height:1.55; }
+    @media(max-width:760px) { .wrap { width:min(100% - 28px,1120px); } .nav { height:72px; } .hero-copy { padding-top:38px; } h1 { font-size:44px; } .grid { grid-template-columns:1fr; } .forecast { grid-template-columns:76px 96px 1fr; } .route-line { grid-template-columns:repeat(2,1fr); gap:22px 0; } .route-line:before { display:none; } .notes { grid-template-columns:1fr; } }
+    @media(max-width:500px) { .badge { display:none; } .outlook,.ports,.route-card { padding:22px 18px; } .card-title { display:block; } .updated { text-align:left; margin-top:6px; } .forecast { grid-template-columns:72px 1fr; } .forecast p { grid-column:1/-1; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="nav"><div class="brand">SCARLET LADY</div><div class="badge">Voyage Weather</div></nav>
+      <div class="hero-copy">
+        <div class="eyebrow">Miami to Puerto Plata to Bimini and back</div>
+        <h1>December 30<br>to January 4</h1>
+        <div class="route"><b>Miami</b><span>→</span><b>Puerto Plata</b><span>→</span><b>Bimini</b><span>→</span><b>Miami</b></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="grid">
+      <section class="card outlook">
+        <div class="card-title"><h2>The outlook</h2><div class="updated">Forecasts last updated<br><strong>Sunday, Dec 27 · 6:30 AM ET</strong></div></div>
+        <div class="highlight"><strong>Expect the most motion</strong> from the first night through New Year's Eve. If you're prone to seasickness, have your remedy ready before sailaway.</div>
+        <div class="forecast-list">
+          <div class="forecast"><div class="date">Wed<br>Dec 30</div><div class="sea"><i class="dot med"></i>4–6 ft</div><p>Leaving Miami: seas near 3–5 ft, with northeast winds rising to 15–20 knots in the afternoon. Farther out, guidance suggests 6–9 ft in the northern Bahamas overnight.</p></div>
+          <div class="forecast"><div class="date">Thu<br>Dec 31</div><div class="sea"><i class="dot rough"></i>6–9 ft</div><p>New Year's Eve: the official forecast calls for 6–9 ft in Bahamas and nearby Atlantic waters.</p></div>
+          <div class="forecast"><div class="date">Fri<br>Jan 1</div><div class="sea"><i class="dot med"></i>~7 ft</div><p>Keep the motion plan ready; offshore conditions remain elevated through the first day of 2027.</p></div>
+          <div class="forecast"><div class="date">Sat<br>Jan 2</div><div class="sea"><i class="dot med"></i>~7 ft</div><p>Looking a little easier at about 7 ft, though conditions offshore will remain important.</p></div>
+        </div>
+        <div class="legend"><span><i class="dot"></i>Slight, under 4 ft</span><span><i class="dot med"></i>Moderate, 4–8 ft</span><span><i class="dot rough"></i>Rough, 8 ft and up</span></div>
+      </section>
+      <aside class="card ports">
+        <div class="card-title"><h2>Around the ports</h2></div>
+        <div class="port"><h3>Puerto Plata</h3><p>Warm and mostly dry, with about 4 ft offshore.</p></div>
+        <div class="port"><h3>Bimini</h3><p>Choppier: wave guidance at about 6 ft offshore, up from 3 ft in yesterday's outlook.</p></div>
+        <div class="port"><h3>Miami</h3><p>A small craft advisory covers waters off Miami from late Sunday night through Monday morning, before this voyage begins.</p></div>
+      </aside>
+    </div>
+    <section class="card section route-card"><h2>The route</h2><div class="route-line"><div class="stop"><div class="marker">1</div><strong>Miami</strong><small>Dec 30</small></div><div class="stop"><div class="marker">2</div><strong>Puerto Plata</strong><small>Jan 1</small></div><div class="stop"><div class="marker">3</div><strong>Bimini</strong><small>Jan 2–3</small></div><div class="stop"><div class="marker">4</div><strong>Miami</strong><small>Jan 4</small></div></div></section>
+    <div class="section notes">
+      <section class="card note"><h3>Where's the ship right now?</h3><p>When checked on December 27, CruiseMapper listed her en route to Nassau. She calls at Bimini on December 29 and returns to Miami on the morning of December 30, before this voyage sails.</p></section>
+      <section class="card note"><h3>Know the terms</h3><p>Official forecast means National Weather Service and National Hurricane Center text. Early look means longer-range model guidance, which can shift noticeably.</p></section>
+      <section class="card note"><h3>How to use this page</h3><p>This is a snapshot and does not refresh by itself. Confirm sailing times in the Virgin Voyages app. The captain chooses the actual course.</p></section>
+    </div>
+  </main>
+  <footer><div class="wrap"><p><strong>Sources:</strong> NWS Miami marine forecast, NWS Miami city forecast, NHC Bahamas offshore forecast, timeanddate.com extended forecasts, Open-Meteo wave model, and VV Insider for port times.</p><p>Puerto Plata is one hour ahead of Miami; follow ship time for all aboard. One knot is about 1.15 mph. A large gale-force low in the central Atlantic isn't expected to affect Bahamas waters directly over the next few days. Hurricane season ended November 30.</p><p>Unofficial page, not affiliated with Virgin Voyages.</p></div></footer>
+</body>
+</html>
